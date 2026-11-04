@@ -50,6 +50,7 @@
   programs.firefox.enable = true;
   programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
   programs.vscode.enable = true;
+  services.podman.enable = true;
 
   programs.bash.enable = true;
 
@@ -76,6 +77,7 @@
     pkgs.nasm
     pkgs.rust-analyzer
     pkgs.remnote
+    pkgs.glab
 
     # # It is sometimes useful to fine-tune packages, for example, by applying
     # # overrides. You can do that directly here, just don't forget the
