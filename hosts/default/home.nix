@@ -12,7 +12,6 @@
     ../../modules/home-manager/fastfetch.nix
     ../../modules/home-manager/fish.nix
     ../../modules/home-manager/starship.nix
-    inputs.nix-colors.homeManagerModules.default
   ];
 
   # Home Manager needs a bit of information about you and the paths it should
@@ -111,7 +110,47 @@
 
   programs.helix.defaultEditor = true;
 
-  colorScheme = inputs.nix-colors.colorSchemes.catppuccin-mocha;
+  # Nix vim configuration thingy from flake
+  programs.nvf = {
+    enable = true;
+
+    settings.vim = {
+      theme = {
+        enable = true;
+        name = "catppuccin";
+        style = "mocha";
+      };
+
+      options = {
+        tabstop = 8;
+        shiftwidth = 4;
+        softtabstop = 4;
+      };
+
+      statusline.lualine.enable = true;
+      telescope.enable = true; # File picker thing
+      autocomplete.nvim-cmp.enable = true;
+      mini.pairs.enable = true; # Auto adds pair when typing bracket, quote etc.
+
+      lsp.enable = true;
+      treesitter.enable = true;
+
+      languages = {
+        nix.enable = true;
+        rust.enable = true;
+        clang.enable = true;
+      };
+
+      keymaps = [
+        {
+          key = "<leader>f";
+          mode = "n";
+          silent = true;
+          action = ":Telescope find_files";
+        }
+      ];
+    };
+  };
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.

@@ -2,14 +2,14 @@
   description = "main flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     hyprland.url = "github:hyprwm/Hyprland";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     catppuccin.url = "github:catppuccin/nix";
-    nix-colors.url = "github:misterio77/nix-colors";
+    nvf.url = "github:notashelf/nvf";
   };
 
   outputs =
@@ -18,6 +18,7 @@
       nixpkgs,
       home-manager,
       catppuccin,
+      nvf,
       ...
     }@inputs:
     {
@@ -40,6 +41,7 @@
           modules = [
             ./hosts/default/home.nix
             catppuccin.homeModules.catppuccin
+            nvf.homeModules.default
           ];
         };
       };
