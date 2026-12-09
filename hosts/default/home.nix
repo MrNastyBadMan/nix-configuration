@@ -129,8 +129,11 @@
 
       statusline.lualine.enable = true;
       telescope.enable = true; # File picker thing
-      autocomplete.nvim-cmp.enable = true;
+      autocomplete.blink-cmp.enable = true;
       mini.pairs.enable = true; # Auto adds pair when typing bracket, quote etc.
+      binds.whichKey.enable = true; # Helix-style keybind/shortcuts menu
+      mini.trailspace.enable = true; # Highlight trailing whitespace
+      filetree.nvimTree.enable = true; # File tree
 
       lsp.enable = true;
       treesitter.enable = true;
