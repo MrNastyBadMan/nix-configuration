@@ -75,8 +75,6 @@
     pkgs.tmux
     pkgs.nasm
     pkgs.rust-analyzer
-    pkgs.remnote
-    pkgs.glab
 
     # # It is sometimes useful to fine-tune packages, for example, by applying
     # # overrides. You can do that directly here, just don't forget the
